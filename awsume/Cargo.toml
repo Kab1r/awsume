@@ -1,0 +1,23 @@
+[package]
+name = "awsume"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "awsume"
+path = "src/main.rs"
+
+[dependencies]
+awsume-lib = { path = "../awsume-lib" }
+clap = { workspace = true }
+eyre = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+colored = { workspace = true }
+dialoguer = { workspace = true }
+serde_yaml = { workspace = true }
+serde_json = { workspace = true }

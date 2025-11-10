@@ -1,8 +1,19 @@
 #!/bin/fish
 
-#AWSUME_FLAG - what awsumepy told the shell to do
-#AWSUME_n - the data from awsumepy
-set AWSUME_OUTPUT (awsumepy $argv)
+#AWSUME_FLAG - what awsume told the shell to do
+#AWSUME_n - the data from awsume
+
+# Get the directory where this script is located
+set SCRIPT_DIR (dirname (status -f))
+# Binary should be in target/release relative to repo root
+set AWSUME_BIN "$SCRIPT_DIR/../target/release/awsume"
+
+# Fall back to system-installed awsume if local build doesn't exist
+if not test -f "$AWSUME_BIN"
+    set AWSUME_BIN "awsume"
+end
+
+set AWSUME_OUTPUT ($AWSUME_BIN $argv)
 set AWSUME_STATUS $status
 echo $AWSUME_OUTPUT | read AWSUME_FLAG AWSUME_1 AWSUME_2 AWSUME_3 AWSUME_4 AWSUME_5 AWSUME_6 AWSUME_7
 

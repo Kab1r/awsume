@@ -1,0 +1,21 @@
+[package]
+name = "autoawsume"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "autoawsume"
+path = "src/main.rs"
+
+[dependencies]
+awsume-lib = { path = "../awsume-lib" }
+eyre = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+chrono = { workspace = true }
+rust-ini = { workspace = true }
+dirs = { workspace = true }

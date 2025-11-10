@@ -1,11 +1,21 @@
 #!/bin/bash
 
-#AWSUME_FLAG - what awsumepy told the shell to do
-#AWSUME_n - the data from awsumepy
+#AWSUME_FLAG - what awsume told the shell to do
+#AWSUME_n - the data from awsume
 
 [[ "${BASH_SOURCE[0]}" != "${0}" ]] || >&2 echo "Warning: the awsume shell script is not being sourced, please use awsume-configure to install the alias"
 
-AWSUME_OUTPUT=$(awsumepy "$@")
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Binary should be in target/release relative to repo root
+AWSUME_BIN="${SCRIPT_DIR}/../target/release/awsume"
+
+# Fall back to system-installed awsume if local build doesn't exist
+if [ ! -f "$AWSUME_BIN" ]; then
+    AWSUME_BIN="awsume"
+fi
+
+AWSUME_OUTPUT=$("$AWSUME_BIN" "$@")
 AWSUME_STATUS=$?
 read AWSUME_FLAG AWSUME_1 AWSUME_2 AWSUME_3 AWSUME_4 AWSUME_5 AWSUME_6 AWSUME_7 <<< $(echo $AWSUME_OUTPUT)
 
